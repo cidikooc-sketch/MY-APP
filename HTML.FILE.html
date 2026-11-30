@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CIDIKOO! Sneakers</title>
+<style>
+:root{--ink:#14210f;--card:rgba(255,255,255,.88);--line:rgba(0,0,0,.12);--red:#ce1126;--blue:#0c1c8c;--green:#3a7728;--muted:#4b5563;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f3f6ee;--card:rgba(15,20,18,.86);--line:rgba(255,255,255,.18);--muted:#b6beb0}}
+:root[data-theme="dark"]{--ink:#f3f6ee;--card:rgba(15,20,18,.86);--line:rgba(255,255,255,.18);--muted:#b6beb0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);min-height:100vh;
+background:linear-gradient(180deg,#ce1126 0%,#e9707c 16%,#fff 30%,#fff 34%,#6f7fd6 46%,#0c1c8c 56%,#0c1c8c 62%,#fff 70%,#fff 74%,#6aa75a 86%,#3a7728 100%) fixed,#fff}
+main{max-width:1000px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;backdrop-filter:blur(6px)}
+h1.brand{font-size:clamp(2.6rem,13vw,6rem);margin:0;letter-spacing:.04em;line-height:1;text-align:center;font-weight:900;
+background:linear-gradient(90deg,#ce1126,#0c1c8c,#3a7728);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{text-align:center;color:var(--muted);margin:8px 0 0}
+h2{margin:0 0 10px;font-size:1.25rem}
+.steps{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.steps button{flex:1 1 120px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:10px;border-radius:12px;font-weight:600;cursor:pointer;font-size:.9rem}
+.steps button.on{background:var(--ink);color:var(--card)}
+.view{display:none}.view.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.shoe{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.ph{aspect-ratio:1;display:grid;place-items:center;position:relative}
+.ph svg{width:78%;height:auto}
+.heart{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:1.2rem;cursor:pointer;color:#999}
+.heart.on{color:var(--red)}
+.info{padding:10px 12px}.info b{display:block}.info span{color:var(--muted);font-size:.9rem}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer;background:var(--green);color:#fff;font-size:1rem}
+.btn.alt{background:var(--blue)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.market{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.market div{aspect-ratio:4/3;border-radius:12px;display:grid;place-items:end start;padding:8px;color:#fff;font-weight:700;font-size:.85rem}
+.m1{background:linear-gradient(135deg,#ce1126,#f0a04b)}.m2{background:linear-gradient(135deg,#0c1c8c,#4fa3d8)}.m3{background:linear-gradient(135deg,#3a7728,#d6c14b)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row small{color:var(--muted)}
+.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
+.pay button{padding:12px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:700;cursor:pointer}
+.pay button.on{border-color:var(--blue);background:rgba(12,28,140,.12)}
+.qr{display:grid;grid-template-columns:repeat(21,1fr);width:min(220px,70vw);aspect-ratio:1;margin:12px auto;background:#fff;padding:10px;border-radius:12px;gap:0}
+.qr i{background:#fff}.qr i.k{background:#000}
+.center{text-align:center}.hide{display:none}
+.ok{font-size:3rem}
+</style>
+</head>
+<body>
+<main>
+<header class="card">
+  <h1 class="brand">CIDIKOO!</h1>
+  <p class="tag">Fresh sneakers, straight from the Gambian market · Open to everyone</p>
+</header>
+
+<nav class="card steps" aria-label="Steps">
+  <button data-v="browse" class="on">1 · Browse</button>
+  <button data-v="stash">2 · My Stash (<span id="cnt">0</span>)</button>
+  <button data-v="pay">3 · Pay</button>
+  <button data-v="done">4 · Done</button>
+</nav>
+
+<section id="browse" class="view on">
+  <div class="card">
+    <h2>The Gallery</h2>
+    <p class="tag" style="text-align:left;margin:0 0 12px">Tap the heart to stash a favourite. Keep it safe until you’re ready to buy.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+  <div class="card">
+    <h2>From the Local Market</h2>
+    <div class="market"><div class="m1">Serrekunda</div><div class="m2">Albert Market</div><div class="m3">Brikama</div></div>
+  </div>
+</section>
+
+<section id="stash" class="view">
+  <div class="card">
+    <h2>My Stash</h2>
+    <p class="tag" style="text-align:left;margin:0">Your favourites are saved on this device until you need them.</p>
+    <div id="list"></div>
+    <p id="empty" class="tag">Nothing stashed yet. Go back to Browse.</p>
+    <p><strong>Total: <span id="total">D0</span></strong></p>
+    <button class="btn" id="toPay">Continue to Pay</button>
+  </div>
+</section>
+
+<section id="pay" class="view">
+  <div class="card center">
+    <h2>Choose how to pay</h2>
+    <div class="pay" id="methods">
+      <button data-m="Bank QR" class="on">🏦 Bank QR</button>
+      <button data-m="Wave">🌊 Wave</button>
+      <button data-m="Yonna">🟡 Yonna</button>
+      <button data-m="APS Wallet">👛 APS Wallet</button>
+    </div>
+    <p id="how" class="tag"></p>
+    <div class="qr" id="qr" aria-label="Sample QR code"></div>
+    <p><strong id="amt">D0</strong></p>
+    <button class="btn alt" id="paid">I have paid</button>
+    <p class="tag" style="font-size:.8rem">Demo only: connect your real bank and wallet merchant codes before going live.</p>
+  </div>
+</section>
+
+<section id="done" class="view">
+  <div class="card center">
+    <div class="ok">✅</div>
+    <h2>Thank you!</h2>
+    <p>Your order is received. CIDIKOO! will confirm by phone and arrange pickup or delivery.</p>
+    <button class="btn" id="again">Back to Browse</button>
+  </div>
+</section>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="shoe" viewBox="0 0 200 120"><path d="M10 90 L10 60 Q40 55 60 35 L80 50 Q110 45 130 60 Q175 62 190 80 L190 95 Q100 105 10 90Z" fill="currentColor"/><path d="M10 92 Q100 110 190 96 L190 104 Q100 118 10 100Z" fill="#fff" opacity=".85"/><path d="M85 52 l12 -8 M100 56 l12 -8" stroke="#fff" stroke-width="4" stroke-linecap="round"/></symbol></svg>
+
+<script>
+const SHOES=[["Kombo Runner",1200,"#ce1126"],["Baobab Hi-Top",1500,"#0c1c8c"],["River Gambia Low",950,"#3a7728"],["Sunset Slide",700,"#f0a04b"],["Market Classic",1100,"#7a3fb0"],["Atlantic Sport",1350,"#14a3c7"]];
+let fav=[];try{fav=JSON.parse(localStorage.getItem("cidikoo")||"[]")}catch(e){}
+const $=s=>document.querySelector(s),save=()=>{try{localStorage.setItem("cidikoo",JSON.stringify(fav))}catch(e){}};
+const D=n=>"D"+n.toLocaleString();
+function show(v){document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id===v));document.querySelectorAll(".steps button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));if(v==="pay")qr();window.scrollTo(0,0)}
+function total(){return fav.reduce((a,i)=>a+SHOES[i][1],0)}
+function grid(){$("#grid").innerHTML=SHOES.map((s,i)=>`<div class="shoe"><div class="ph" style="background:linear-gradient(135deg,${s[2]}33,#fff8)"><svg style="color:${s[2]}"><use href="#shoe"/></svg><button class="heart ${fav.includes(i)?"on":""}" data-i="${i}" aria-label="Favourite">♥</button></div><div class="info"><b>${s[0]}</b><span>${D(s[1])}</span></div></div>`).join("")}
+function stash(){$("#cnt").textContent=fav.length;$("#empty").classList.toggle("hide",fav.length>0);$("#total").textContent=D(total());$("#amt").textContent=D(total());
+$("#list").innerHTML=fav.map(i=>`<div class="row"><div><b>${SHOES[i][0]}</b><br><small>${D(SHOES[i][1])}</small></div><button class="btn ghost" data-r="${i}">Remove</button></div>`).join("")}
+function qr(){const m=document.querySelector("#methods .on").dataset.m,N=21;let seed=[...(m+total())].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7),h="";
+const fin=(r,c)=>{const f=(a,b)=>{const x=Math.max(Math.abs(a-3),Math.abs(b-3));return x===3||x<=1};if(r<7&&c<7)return f(r,c);if(r<7&&c>=N-7)return f(r,c-(N-7));if(r>=N-7&&c<7)return f(r-(N-7),c);return null};
+for(let r=0;r<N;r++)for(let c=0;c<N;c++){let k=fin(r,c);if(k===null){seed=(seed*1103515245+12345)>>>0;k=(seed>>16)%2===0}h+=`<i class="${k?"k":""}"></i>`}
+$("#qr").innerHTML=h;$("#how").textContent={"Bank QR":"Open your bank app and scan this code to pay.","Wave":"Open Wave, tap Scan, and pay the merchant.","Yonna":"Open Yonna, choose Scan to Pay, then confirm.","APS Wallet":"Open APS Wallet, scan the code, and approve."}[m]}
+document.addEventListener("click",e=>{const t=e.target;
+if(t.dataset.i!==undefined){const i=+t.dataset.i;fav=fav.includes(i)?fav.filter(x=>x!==i):[...fav,i];save();grid();stash()}
+if(t.dataset.r!==undefined){fav=fav.filter(x=>x!==+t.dataset.r);save();grid();stash()}
+if(t.dataset.v)show(t.dataset.v);
+if(t.dataset.m){document.querySelectorAll("#methods button").forEach(b=>b.classList.toggle("on",b===t));qr()}
+if(t.id==="toPay"){if(!fav.length){alert("Stash a favourite first.");return}show("pay")}
+if(t.id==="paid"){fav=[];save();grid();stash();show("done")}
+if(t.id==="again")show("browse")});
+grid();stash();
+</script>
+</body>
+</html>
